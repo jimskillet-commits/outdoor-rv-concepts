@@ -1,6 +1,6 @@
-# Luxury Outdoor Gear, Camping & RV — 20 Website Design Concepts
+# Luxury Outdoor Gear, Camping & RV — 25 Website Design Concepts
 
-Interactive team review portal organizing **20 distinct creative directions** (**60 cohesive desktop UI mockups** — Home Page, Product Collection Page, and Product Detail Page for every concept).
+Interactive team review portal organizing **25 distinct creative directions** (**75 cohesive desktop UI mockups** — Home Page, Product Collection Page, and Product Detail Page for every concept).
 
 - **Live Showcase (GitHub Pages):** https://jimskillet-commits.github.io/outdoor-rv-concepts/
 - **Deploy to Vercel:** Click Import on this repository in Vercel (`vercel.json` is preconfigured).
@@ -26,3 +26,8 @@ Interactive team review portal organizing **20 distinct creative directions** (*
 18. **Fieldwork Studio** — Braun-Inspired Modular Utility & Overland Hardware *(Light Mode · Sans-Serif)*
 19. **Meadowlark** — Fresh Prairie Daylight & Family Luxury Glamping *(Light Mode · Sans-Serif)*
 20. **Solaridge** — Clean Electric-Mobility & Next-Gen Solar RV Tech *(Light Mode · Sans-Serif)*
+21. **Kanu Goods — Coastal Teal** — Deep Coastal Teal, Warm Travertine & Sunset Amber *(Kanu Goods Logo · Balanced)*
+22. **Kanu Goods — Pacific Evergreen** — Mossy Pine Bands, Weathered Sandstone & Field Amber *(Kanu Goods Logo · Balanced)*
+23. **Kanu Goods — Canyon Slate** — Desert Slate Header, Sandstone Taupe & Sunset Orange *(Kanu Goods Logo · Balanced)*
+24. **Kanu Goods — Alpine Harbor** — Nautical Steel Blue, Misty Harbor Gray & Sun Amber *(Kanu Goods Logo · Balanced)*
+25. **Kanu Goods — Timberline Olive** — Earthy Olive Charcoal, Field Stone & Terracotta Amber *(Kanu Goods Logo · Balanced)*

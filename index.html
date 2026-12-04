@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luxury Outdoor Gear, Camping &amp; RV — 20 Website Design Concepts</title>
+  <title>Luxury Outdoor Gear, Camping &amp; RV — 25 Website Design Concepts</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
@@ -635,6 +635,52 @@
       body { background: #ffffff !important; color: #111111 !important; }
       .deck-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ddd; }
     }
+
+    /* Scroll-Safe Concept Strip Shell */
+    .strip-shell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .strip-shell .concept-strip {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin-bottom: 0;
+      scroll-behavior: smooth;
+    }
+    .strip-shell.wrapped {
+      align-items: flex-start;
+    }
+    .strip-shell.wrapped .concept-strip {
+      flex-wrap: wrap;
+      overflow-x: visible;
+      padding-bottom: 0;
+    }
+    .strip-ctrl {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      min-width: 36px;
+      padding: 0 10px;
+      background: var(--card, #ffffff);
+      color: var(--foreground, #16181a);
+      border: 1px solid var(--border, #e2e4e0);
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .strip-ctrl:hover { border-color: var(--foreground, #16181a); }
+    .strip-ctrl.active {
+      background: var(--primary, #16181a);
+      color: var(--primary-foreground, #ffffff);
+      border-color: var(--primary, #16181a);
+    }
+    .strip-shell.wrapped .strip-arrow { display: none; }
+
   </style>
 </head>
 <body>
@@ -642,13 +688,13 @@
     <header class="topbar">
       <div>
         <div class="eyebrow">Creative Direction Deck · Team Review Portal</div>
-        <h1>Luxury Outdoor Gear, Camping &amp; RV — 20 Website Concepts</h1>
-        <p class="subtitle">20 distinct brand directions · 60 cohesive desktop UI mockups (Home, Product Collection &amp; Product Detail)</p>
+        <h1>Luxury Outdoor Gear, Camping &amp; RV — 25 Website Concepts</h1>
+        <p class="subtitle">25 distinct brand directions · 75 cohesive desktop UI mockups (Home, Product Collection &amp; Product Detail)</p>
       </div>
       <div class="top-actions">
         <div class="segmented" role="tablist" aria-label="View mode">
           <button class="seg-btn active" data-view="explorer">Concept Explorer</button>
-          <button class="seg-btn" data-view="deck">All 20 Deck</button>
+          <button class="seg-btn" data-view="deck">All 25 Deck</button>
           <button class="seg-btn" data-view="compare">Side-by-Side</button>
         </div>
         <button class="icon-btn" id="btn-export-favs" title="Copy shortlisted concepts to clipboard">
@@ -662,14 +708,15 @@
 
     <div class="filter-row">
       <div class="mood-pills" id="mood-pills">
-        <button class="mood-pill active" data-mood="all">All 20 Concepts</button>
+        <button class="mood-pill active" data-mood="all">All 25 Concepts</button>
+        <button class="mood-pill" data-mood="kanu_balanced">Kanu Goods Balanced (21–25)</button>
         <button class="mood-pill" data-mood="light_sans">Bright Sans-Serif (16–20)</button>
         <button class="mood-pill" data-mood="heritage">Heritage &amp; Editorial</button>
         <button class="mood-pill" data-mood="technical">Dark &amp; Technical</button>
         <button class="mood-pill" data-mood="architectural">Modern &amp; Architectural</button>
         <button class="mood-pill" data-mood="coastal">Coastal, Alpine &amp; Botanical</button>
       </div>
-      <div class="count-note" id="count-note">Showing 20 concepts · 60 mockups</div>
+      <div class="count-note" id="count-note">Showing 25 concepts · 75 mockups</div>
     </div>
 
     <main id="app-root"></main>
@@ -1234,6 +1281,141 @@
           { key: "product", label: "Product Detail", caption: "Ridge-800 Solar Blanket Array — matte cell & weatherproof connector", src: "./images/solaridge_product.jpg" }
         ]
       }
+      ,{
+        id: "kanu-coastal",
+        num: "21",
+        category: "kanu_balanced",
+        name: "Kanu Goods — Coastal Teal",
+        tagline: "Deep Coastal Teal, Warm Travertine & Sunset Amber",
+        inspiration: "Kanu Goods Brand DNA × Elevated Coastal Overland",
+        customer: "RV & travel-trailer owners seeking durable, clean-camp upgrades",
+        mood: "Balanced mid-tone travertine anchored by deep coastal teal & sunset amber (Sans-Serif)",
+        typography: "Clean geometric sans-serif paired with official Kanu Goods sun-and-waves logo",
+        uxHighlights: [
+          "Official Kanu Goods sun-and-waves logo anchored on a deep coastal-teal header",
+          "Rich warm travertine page canvas (#E6E0D4) avoids washed-out white while keeping cards crisp",
+          "TrailScrubber™ PDP with 1/2/3-Pack selector, step-width pills & hose-clean gallery"
+        ],
+        palette: [
+          { name: "Coastal Teal", hex: "#104E5B" },
+          { name: "Travertine Stone", hex: "#E6E0D4" },
+          { name: "Sunset Amber", hex: "#EA9234" },
+          { name: "Warm Linen", hex: "#FAF8F5" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Coastal-pine lake camp hero with TrailScrubber & TowPilot entry cards", src: "./images/kanu_coastal_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "RV Gear & Organization — TrailScrubber, TowPilot & Hose Bags grid", src: "./images/kanu_coastal_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "TrailScrubber RV Step Mat — pack size selector & bristle/rinse macros", src: "./images/kanu_coastal_product.jpg" }
+        ]
+      },
+      {
+        id: "kanu-evergreen",
+        num: "22",
+        category: "kanu_balanced",
+        name: "Kanu Goods — Pacific Evergreen",
+        tagline: "Mossy Pine Bands, Weathered Sandstone & Field Amber",
+        inspiration: "Pacific Northwest Outfitter × Kanu Goods Field Gear",
+        customer: "National-park trailer campers & precision-minded tow vehicle owners",
+        mood: "Grounded pine-evergreen section bands balanced with warm sandstone (Sans-Serif)",
+        typography: "Bold geometric sans-serif headings with official Kanu Goods logo on warm sandstone",
+        uxHighlights: [
+          "Deep pine-evergreen collection banner frames amber filter pills with effortless contrast",
+          "TowPilot™ Lite PDP with 2,400 lb / 3,500 lb model toggle & one-click Hose Bag bundle add-on",
+          "ZeroLock analog dial macro & waterproof zippered carry-case gallery"
+        ],
+        palette: [
+          { name: "Pine Evergreen", hex: "#213630" },
+          { name: "Weathered Sand", hex: "#E5DFD3" },
+          { name: "Field Amber", hex: "#E89034" },
+          { name: "Kanu Teal", hex: "#1B8DA3" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Golden PNW forest travel-trailer hero with pine-evergreen category strip", src: "./images/kanu_evergreen_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Towing & Camp Essentials — TowPilot, TrailScrubber & LevelPro grid", src: "./images/kanu_evergreen_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "TowPilot Lite Tongue Weight Scale — ZeroLock gauge & lifetime warranty", src: "./images/kanu_evergreen_product.jpg" }
+        ]
+      },
+      {
+        id: "kanu-canyon",
+        num: "23",
+        category: "kanu_balanced",
+        name: "Kanu Goods — Canyon Slate",
+        tagline: "Desert Slate Header, Sandstone Taupe & Sunset Orange",
+        inspiration: "Southwest Overland Utility × Kanu Goods Rig Storage",
+        customer: "Desert & boondocking RVers prioritizing rugged basement-bay organization",
+        mood: "Warm sandstone-taupe canvas anchored by charcoal slate & sunset orange (Sans-Serif)",
+        typography: "Structured modern sans-serif with official Kanu Goods logo on dark desert slate",
+        uxHighlights: [
+          "Charcoal-slate header gives the amber sun & turquoise waves maximum visual pop",
+          "Color-coded Kanu RV Hose Storage Bags (Fresh Water, Sewer, Electrical) with embroidered patches",
+          "Open RV basement-bay photography + breathable mesh & 600D base close-ups on PDP"
+        ],
+        palette: [
+          { name: "Desert Slate", hex: "#2A2D30" },
+          { name: "Sandstone Taupe", hex: "#DCD4C6" },
+          { name: "Sunset Orange", hex: "#E27A2C" },
+          { name: "Canyon Teal", hex: "#186A7A" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Red-rock canyon off-road trailer hero with Kanu storage bags", src: "./images/kanu_canyon_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Storage & Rig Organization — color-coded Hose Bags, Crates & Ramps", src: "./images/kanu_canyon_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "RV Hose & Cable Storage Bags — bay fitment & 600D waterproof specs", src: "./images/kanu_canyon_product.jpg" }
+        ]
+      },
+      {
+        id: "kanu-harbor",
+        num: "24",
+        category: "kanu_balanced",
+        name: "Kanu Goods — Alpine Harbor",
+        tagline: "Nautical Steel Blue, Misty Harbor Gray & Sun Amber",
+        inspiration: "Engineered Marine-Grade Systems × Kanu Goods Bundles",
+        customer: "Full-time RVers & new trailer buyers shopping complete turn-key kits",
+        mood: "Balanced misty harbor-gray surface paired with deep steel-blue & amber (Sans-Serif)",
+        typography: "Precision architectural sans-serif with official Kanu Goods logo on light mist bar",
+        uxHighlights: [
+          "Mid-tone harbor-gray canvas (#D8DFE4) lets white product tiles stand out cleanly without glare",
+          "Split steel-blue glass hero card ensures high readability over bright alpine photography",
+          "Ultimate RV Bundle PDP with Save 20% badge, included-items checklist & full-rig flat-lay"
+        ],
+        palette: [
+          { name: "Steel Blue", hex: "#193242" },
+          { name: "Harbor Gray", hex: "#D8DFE4" },
+          { name: "Sun Amber", hex: "#EA9234" },
+          { name: "Kanu Turquoise", hex: "#1E92A8" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Alpine-lake trailer & tow rig hero with deep steel-blue callout card", src: "./images/kanu_harbor_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Complete RV Collection — Ultimate Bundle, TowPilot & Magnetic Level", src: "./images/kanu_harbor_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "The Ultimate RV Bundle — 5-piece kit checklist & 20% savings pill", src: "./images/kanu_harbor_product.jpg" }
+        ]
+      },
+      {
+        id: "kanu-timberline",
+        num: "25",
+        category: "kanu_balanced",
+        name: "Kanu Goods — Timberline Olive",
+        tagline: "Earthy Olive Charcoal, Field Stone & Terracotta Amber",
+        inspiration: "Tactile Field Outfitter × Kanu Goods Multi-Step Protection",
+        customer: "Motorhome & multi-step camper travelers hitting muddy forest trails",
+        mood: "Rich olive-charcoal & warm field-stone clay with terracotta-amber CTAs (Sans-Serif)",
+        typography: "Clean rugged sans-serif with official Kanu Goods logo on earthy olive header",
+        uxHighlights: [
+          "Warm earthy balance combining dark-olive framing, field-stone ground & cream cards",
+          "TrailScrubber 3-Pack PDP featuring step-pack selector, step-depth fitment & Save 15% teal pill",
+          "Action thumbnails: muddy boot scrubbing, stainless spring clips & night-reflective step edge"
+        ],
+        palette: [
+          { name: "Olive Charcoal", hex: "#2E382E" },
+          { name: "Field Stone", hex: "#E4DFD3" },
+          { name: "Terracotta Amber", hex: "#D97E32" },
+          { name: "Kanu Teal", hex: "#1B899E" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Pine timberline campground trailer hero with 3-step TrailScrubber", src: "./images/kanu_timberline_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Trail & Entry Essentials — 3-Pack Mats, TowPilot Pro & Patio Mat", src: "./images/kanu_timberline_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "TrailScrubber 3-Pack System — multi-step install & reflective safety strip", src: "./images/kanu_timberline_product.jpg" }
+        ]
+      }
     ];
 
     let state = {
@@ -1243,6 +1425,9 @@
       activePageMode: "home", // home | collection | product | trio
       comparePageKey: "home",
       favorites: new Set(),
+      stripScrollLeft: 0,
+      stripWrapped: false,
+      stripFilterKey: "",
       lightboxList: [],
       lightboxIdx: -1
     };
@@ -1344,7 +1529,22 @@
         `${slide.conceptName} — ${slide.pageLabel}  (${state.lightboxIdx + 1}/${state.lightboxList.length})`;
     }
 
-    function renderExplorer(list) {
+    function ensureStripVisible(strip, conceptId) {
+      if (!strip || state.stripWrapped) return;
+      const activeEl = strip.querySelector(`[data-concept-id="${conceptId}"]`);
+      if (!activeEl) return;
+      const pad = 12;
+      const left = activeEl.offsetLeft;
+      const right = left + activeEl.offsetWidth;
+      if (left < strip.scrollLeft + pad) {
+        strip.scrollLeft = Math.max(0, left - pad);
+      } else if (right > strip.scrollLeft + strip.clientWidth - pad) {
+        strip.scrollLeft = right - strip.clientWidth + pad;
+      }
+      state.stripScrollLeft = strip.scrollLeft;
+    }
+
+    function renderExplorer(list, options = {}) {
       let idx = list.findIndex((x) => x.id === state.activeConceptId);
       if (idx < 0) {
         idx = 0;
@@ -1354,17 +1554,71 @@
       const isFav = state.favorites.has(c.id);
       const activePage = c.pages.find((p) => p.key === state.activePageMode) || c.pages[0];
 
-      const pillsHtml = list.map((item) => `
-        <button class="concept-pill ${item.id === c.id ? "active" : ""}" data-concept-id="${item.id}">
-          <div class="pill-swatches">
-            ${item.palette.slice(0, 3).map((sw) => `<span class="pill-dot" style="background:${sw.hex}"></span>`).join("")}
+      // Preserve existing strip scroll position before any DOM update
+      const existingStrip = document.getElementById("concept-strip");
+      if (existingStrip) {
+        state.stripScrollLeft = existingStrip.scrollLeft;
+      }
+
+      const filterKey = list.map((x) => x.id).join(",");
+      let explorerShell = document.getElementById("explorer-shell");
+      let stripEl = document.getElementById("concept-strip");
+      let stageHost = document.getElementById("explorer-stage-host");
+
+      // Only rebuild the strip container if switching into explorer view or filter changed
+      if (!explorerShell || !stripEl || !stageHost || state.stripFilterKey !== filterKey) {
+        const pillsHtml = list.map((item) => `
+          <button class="concept-pill ${item.id === c.id ? "active" : ""}" data-concept-id="${item.id}">
+            <div class="pill-swatches">
+              ${item.palette.slice(0, 3).map((sw) => `<span class="pill-dot" style="background:${sw.hex}"></span>`).join("")}
+            </div>
+            <div>
+              <div class="pill-num">${item.num}<span class="star-badge" data-star-for="${item.id}" style="${state.favorites.has(item.id) ? "" : "display:none;"}">★</span></div>
+              <div class="pill-name">${item.name}</div>
+            </div>
+          </button>
+        `).join("");
+
+        root.innerHTML = `
+          <div id="explorer-shell">
+            <div class="strip-shell ${state.stripWrapped ? "wrapped" : ""}" id="strip-shell">
+              <button class="strip-ctrl strip-arrow" id="strip-scroll-left" title="Scroll concepts left">←</button>
+              <div class="concept-strip" id="concept-strip">${pillsHtml}</div>
+              <button class="strip-ctrl strip-arrow" id="strip-scroll-right" title="Scroll concepts right">→</button>
+              <button class="strip-ctrl ${state.stripWrapped ? "active" : ""}" id="strip-toggle-wrap" title="Show all concepts in a wrapped grid">${state.stripWrapped ? "Single Row" : "Grid"}</button>
+            </div>
+            <div id="explorer-stage-host"></div>
           </div>
-          <div>
-            <div class="pill-num">${item.num}${state.favorites.has(item.id) ? '<span class="star-badge">★</span>' : ''}</div>
-            <div class="pill-name">${item.name}</div>
-          </div>
-        </button>
-      `).join("");
+        `;
+        stripEl = document.getElementById("concept-strip");
+        stageHost = document.getElementById("explorer-stage-host");
+        state.stripFilterKey = filterKey;
+
+        // Track scroll continuously and restore previous scroll offset without resetting to 0
+        stripEl.addEventListener("scroll", () => {
+          state.stripScrollLeft = stripEl.scrollLeft;
+        }, { passive: true });
+        stripEl.style.scrollBehavior = "auto";
+        stripEl.scrollLeft = state.stripScrollLeft;
+        if (options.ensureVisible) ensureStripVisible(stripEl, c.id);
+        requestAnimationFrame(() => { stripEl.style.scrollBehavior = "smooth"; });
+      } else {
+        // Update active state & favorite stars IN PLACE — zero scroll reset!
+        stripEl.querySelectorAll(".concept-pill").forEach((pill) => {
+          const pid = pill.dataset.conceptId;
+          pill.classList.toggle("active", pid === c.id);
+          const star = pill.querySelector(`[data-star-for="${pid}"]`);
+          if (star) star.style.display = state.favorites.has(pid) ? "" : "none";
+        });
+        const shell = document.getElementById("strip-shell");
+        if (shell) shell.classList.toggle("wrapped", state.stripWrapped);
+        const wrapBtn = document.getElementById("strip-toggle-wrap");
+        if (wrapBtn) {
+          wrapBtn.classList.toggle("active", state.stripWrapped);
+          wrapBtn.textContent = state.stripWrapped ? "Single Row" : "Grid";
+        }
+        if (options.ensureVisible) ensureStripVisible(stripEl, c.id);
+      }
 
       let stageContent = "";
       if (state.activePageMode === "trio") {
@@ -1398,8 +1652,7 @@
         `;
       }
 
-      root.innerHTML = `
-        <div class="concept-strip">${pillsHtml}</div>
+      stageHost.innerHTML = `
         <div class="explorer-grid">
           <section class="card">
             <div class="stage-header">
@@ -1577,7 +1830,7 @@
       `;
     }
 
-    function render() {
+    function render(options = {}) {
       const list = getFilteredConcepts();
       document.getElementById("count-note").textContent =
         `Showing ${list.length} concept${list.length === 1 ? "" : "s"} · ${list.length * 3} mockups`;
@@ -1589,9 +1842,15 @@
         btn.classList.toggle("active", btn.dataset.mood === state.mood);
       });
 
-      if (state.view === "explorer") renderExplorer(list);
-      else if (state.view === "deck") renderDeck(list);
-      else renderCompare(list);
+      if (state.view === "explorer") {
+        renderExplorer(list, options);
+      } else {
+        const s = document.getElementById("concept-strip");
+        if (s) state.stripScrollLeft = s.scrollLeft;
+        state.stripFilterKey = "";
+        if (state.view === "deck") renderDeck(list);
+        else renderCompare(list);
+      }
 
       syncHash();
     }
@@ -1618,13 +1877,29 @@
         return;
       }
 
+      if (e.target.closest("#strip-scroll-left")) {
+        const s = document.getElementById("concept-strip");
+        if (s) s.scrollBy({ left: -360, behavior: "smooth" });
+        return;
+      }
+      if (e.target.closest("#strip-scroll-right")) {
+        const s = document.getElementById("concept-strip");
+        if (s) s.scrollBy({ left: 360, behavior: "smooth" });
+        return;
+      }
+      if (e.target.closest("#strip-toggle-wrap")) {
+        state.stripWrapped = !state.stripWrapped;
+        render();
+        return;
+      }
+
       const stepBtn = e.target.closest("[data-step-concept]");
       if (stepBtn) {
         const list = getFilteredConcepts();
         const cur = list.findIndex((x) => x.id === state.activeConceptId);
         const next = (cur + Number(stepBtn.dataset.stepConcept) + list.length) % list.length;
         state.activeConceptId = list[next].id;
-        render();
+        render({ ensureVisible: true });
         return;
       }
 
@@ -1695,7 +1970,7 @@
     });
 
     loadFromHash();
-    render();
+    render({ ensureVisible: true });
   </script>
 </body>
 </html>
