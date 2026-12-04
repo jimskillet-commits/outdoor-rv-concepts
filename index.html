@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Outdoor Gear, Camping &amp; RV — 15 Website Design Concepts</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background, #f6f6f3);
+      color: var(--foreground, #16181a);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font-family: inherit; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .app-shell {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border, #e2e4e0);
+      margin-bottom: 18px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted-foreground, #61676f);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--muted-foreground, #61676f);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--card, #ffffff);
+      border: 1px solid var(--border, #e2e4e0);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted-foreground, #61676f);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 7px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .seg-btn:hover { color: var(--foreground, #16181a); }
+    .seg-btn.active {
+      background: var(--primary, #16181a);
+      color: var(--primary-foreground, #ffffff);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card, #ffffff);
+      color: var(--foreground, #16181a);
+      border: 1px solid var(--border, #e2e4e0);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .icon-btn:hover { border-color: var(--foreground, #16181a); }
+
+    /* Mood Filter Bar */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .mood-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mood-pill {
+      border: 1px solid var(--border, #e2e4e0);
+      background: var(--card, #ffffff);
+      color: var(--muted-foreground, #61676f);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .mood-pill:hover { color: var(--foreground, #16181a); }
+    .mood-pill.active {
+      background: var(--primary, #16181a);
+      color: var(--primary-foreground, #ffffff);
+      border-color: var(--primary, #16181a);
+    }
+    .count-note {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted-foreground, #61676f);
+    }
+
+    /* Concept Strip */
+    .concept-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      scrollbar-width: thin;
+    }
+    .concept-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+      background: var(--card, #ffffff);
+      border: 1px solid var(--border, #e2e4e0);
+      border-radius: 12px;
+      padding: 9px 13px;
+      text-align: left;
+      transition: all 0.16s ease;
+      color: var(--foreground, #16181a);
+    }
+    .concept-pill:hover {
+      border-color: var(--muted-foreground, #8b929a);
+      transform: translateY(-1px);
+    }
+    .concept-pill.active {
+      border-color: var(--primary, #16181a);
+      box-shadow: 0 0 0 1px var(--primary, #16181a);
+    }
+    .pill-swatches {
+      display: flex;
+      align-items: center;
+    }
+    .pill-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(128,128,128,0.35);
+      margin-left: -4px;
+    }
+    .pill-dot:first-child { margin-left: 0; }
+    .pill-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted-foreground, #61676f);
+      font-variant-numeric: tabular-nums;
+    }
+    .pill-name {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .pill-tag {
+      font-size: 12px;
+      color: var(--muted-foreground, #61676f);
+    }
+    .star-badge {
+      color: #d97706;
+      font-size: 13px;
+      margin-left: 3px;
+    }
+
+    /* Explorer Layout */
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card, #ffffff);
+      border: 1px solid var(--border, #e2e4e0);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border, #e2e4e0);
+    }
+    .page-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .page-tab {
+      border: 1px solid var(--border, #e2e4e0);
+      background: transparent;
+      color: var(--muted-foreground, #61676f);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .page-tab:hover { color: var(--foreground, #16181a); }
+    .page-tab.active {
+      background: var(--primary, #16181a);
+      color: var(--primary-foreground, #ffffff);
+      border-color: var(--primary, #16181a);
+    }
+
+    .stage-body {
+      padding: 18px;
+      background: var(--background, #f6f6f3);
+    }
+    .mockup-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border, #e2e4e0);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      cursor: zoom-in;
+      background: #111;
+    }
+    .mockup-frame img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+    .mockup-frame:hover img { transform: scale(1.01); }
+    .zoom-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(16, 18, 20, 0.78);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+
+    .thumb-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .thumb-btn {
+      border: 2px solid transparent;
+      background: var(--card, #ffffff);
+      border-radius: 10px;
+      padding: 4px;
+      text-align: left;
+      transition: all 0.15s ease;
+      overflow: hidden;
+    }
+    .thumb-btn.active { border-color: var(--primary, #16181a); }
+    .thumb-btn img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      border-radius: 7px;
+    }
+    .thumb-label {
+      display: block;
+      padding: 6px 4px 2px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--foreground, #16181a);
+    }
+
+    .trio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .trio-item-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted-foreground, #61676f);
+      margin-bottom: 8px;
+    }
+
+    /* Info Sidebar */
+    .info-panel {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .info-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .concept-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .concept-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted-foreground, #61676f);
+    }
+    .fav-btn {
+      border: 1px solid var(--border, #e2e4e0);
+      background: transparent;
+      color: var(--foreground, #16181a);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .fav-btn.active {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+    .nav-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .nav-step-btn {
+      border: 1px solid var(--border, #e2e4e0);
+      background: var(--background, #f6f6f3);
+      color: var(--foreground, #16181a);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .nav-step-btn:hover { border-color: var(--foreground, #16181a); }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted-foreground, #61676f);
+      margin-bottom: 8px;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .swatch-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border, #e2e4e0);
+      background: var(--background, #f6f6f3);
+      border-radius: 9px;
+      padding: 6px 8px;
+      text-align: left;
+      color: var(--foreground, #16181a);
+      transition: border-color 0.15s ease;
+    }
+    .swatch-chip:hover { border-color: var(--foreground, #16181a); }
+    .swatch-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      flex: 0 0 22px;
+      border: 1px solid rgba(128,128,128,0.28);
+    }
+    .swatch-meta { min-width: 0; }
+    .swatch-name {
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .swatch-hex {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted-foreground, #61676f);
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--foreground, #16181a);
+      font-size: 13px;
+    }
+    .meta-block {
+      padding-top: 13px;
+      border-top: 1px solid var(--border, #e2e4e0);
+    }
+    .meta-text {
+      margin: 0;
+      font-size: 13px;
+      color: var(--foreground, #16181a);
+    }
+
+    /* All 15 Overview Deck */
+    .deck-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .deck-card { padding: 20px; }
+    .deck-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .deck-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 860px) {
+      .deck-trio { grid-template-columns: 1fr; }
+    }
+    .deck-shot { cursor: zoom-in; }
+    .deck-shot img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border, #e2e4e0);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .deck-shot:hover img {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+    }
+    .deck-shot-cap {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted-foreground, #61676f);
+    }
+
+    /* Compare View */
+    .compare-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 980px) {
+      .compare-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+    .compare-tile {
+      padding: 12px;
+      cursor: zoom-in;
+    }
+    .compare-tile img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 1px solid var(--border, #e2e4e0);
+    }
+    .compare-tile-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      gap: 8px;
+    }
+
+    .matrix-wrap { overflow-x: auto; }
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 760px;
+    }
+    table.matrix th, table.matrix td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border, #e2e4e0);
+      vertical-align: top;
+    }
+    table.matrix th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-foreground, #61676f);
+      background: var(--background, #f6f6f3);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(10, 12, 14, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .lightbox.open { display: flex; }
+    .lb-bar {
+      width: 100%;
+      max-width: 1320px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+    .lb-title { font-size: 14px; font-weight: 600; }
+    .lb-controls { display: flex; gap: 8px; }
+    .lb-btn {
+      background: rgba(255,255,255,0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .lb-btn:hover { background: rgba(255,255,255,0.24); }
+    .lb-img-wrap {
+      max-width: 1320px;
+      max-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-img-wrap img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #141618;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 1200;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      .top-actions, .filter-row, .concept-strip, .stage-header, .fav-btn, .zoom-hint { display: none !important; }
+      body { background: #ffffff !important; color: #111111 !important; }
+      .deck-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ddd; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Creative Direction Deck · Team Review Portal</div>
+        <h1>Luxury Outdoor Gear, Camping &amp; RV — 15 Website Concepts</h1>
+        <p class="subtitle">15 distinct brand directions · 45 cohesive desktop UI mockups (Home, Product Collection &amp; Product Detail)</p>
+      </div>
+      <div class="top-actions">
+        <div class="segmented" role="tablist" aria-label="View mode">
+          <button class="seg-btn active" data-view="explorer">Concept Explorer</button>
+          <button class="seg-btn" data-view="deck">All 15 Deck</button>
+          <button class="seg-btn" data-view="compare">Side-by-Side</button>
+        </div>
+        <button class="icon-btn" id="btn-export-favs" title="Copy shortlisted concepts to clipboard">
+          ★ Shortlist (<span id="fav-count">0</span>)
+        </button>
+        <button class="icon-btn" id="btn-print" title="Print or Save as PDF">
+          Print / PDF
+        </button>
+      </div>
+    </header>
+
+    <div class="filter-row">
+      <div class="mood-pills" id="mood-pills">
+        <button class="mood-pill active" data-mood="all">All 15 Concepts</button>
+        <button class="mood-pill" data-mood="heritage">Heritage &amp; Editorial</button>
+        <button class="mood-pill" data-mood="technical">Dark &amp; Technical</button>
+        <button class="mood-pill" data-mood="architectural">Modern &amp; Architectural</button>
+        <button class="mood-pill" data-mood="coastal">Coastal, Alpine &amp; Botanical</button>
+      </div>
+      <div class="count-note" id="count-note">Showing 15 concepts · 45 mockups</div>
+    </div>
+
+    <main id="app-root"></main>
+  </div>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-bar">
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-controls">
+        <button class="lb-btn" id="lb-prev">← Prev</button>
+        <button class="lb-btn" id="lb-next">Next →</button>
+        <button class="lb-btn" id="lb-close">Close (Esc)</button>
+      </div>
+    </div>
+    <div class="lb-img-wrap">
+      <img id="lb-img" src="" alt="Full resolution mockup preview" />
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CONCEPTS = [
+      {
+        id: "solstice",
+        num: "01",
+        category: "heritage",
+        name: "Solstice Field",
+        tagline: "Quiet Luxury & Japanese-Nordic Camp Craft",
+        inspiration: "Snow Peak × Airstream × Kinfolk Magazine",
+        customer: "Airstream owners, design-conscious campers, slow-travel enthusiasts",
+        mood: "Warm, poetic, tactile heirloom craft",
+        typography: "High-contrast editorial serif display paired with clean tracked sans-serif navigation",
+        uxHighlights: [
+          "Gallery-like negative space and ritual-based entry (Shelter, Camp Hearth, Bespoke RV Kits)",
+          "Studio-lit material finish swatches (Raw Titanium, Smoked Walnut, Obsidian)",
+          "RV storage-bay fitment photography embedded right inside the PDP gallery"
+        ],
+        palette: [
+          { name: "Alabaster", hex: "#F6F3EC" },
+          { name: "Espresso Pine", hex: "#1E241E" },
+          { name: "Saddle Terracotta", hex: "#B86B3B" },
+          { name: "Linen Stone", hex: "#EAE4D8" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Editorial alpine-lake Airstream hero & ritual categories", src: "./images/solstice_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Basecamp & Shelter — clean hairline filter bar & linen product grid", src: "./images/solstice_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "Kurogane Titanium Basecamp Kitchen — finish swatches & RV bundle selector", src: "./images/solstice_product.jpg" }
+        ]
+      },
+      {
+        id: "vanguard",
+        num: "02",
+        category: "technical",
+        name: "Vanguard Zero",
+        tagline: "Stealth Technical Expedition & Carbon Overland",
+        inspiration: "Arc'teryx Veilance × EarthRoamer × Rivian × Swiss Industrial",
+        customer: "Overlanders, 4×4 expedition truck builders, backcountry technical users",
+        mood: "Dark, tactical, alpine engineering precision",
+        typography: "Tight architectural grotesque sans-serif with monospace telemetry readouts",
+        uxHighlights: [
+          "1px dark hairline grid system with surgical rescue-orange CTAs",
+          "Technical sidebar filtering by Thermal Rating and Vehicle Fitment (Sprinter 4×4, Tacoma)",
+          "Interactive Exterior / Interior / Dimensions / 360° tabs + 2×2 spec matrix"
+        ],
+        palette: [
+          { name: "Obsidian", hex: "#0E1012" },
+          { name: "Gunmetal", hex: "#171A1E" },
+          { name: "Titanium White", hex: "#EEF2F5" },
+          { name: "Rescue Orange", hex: "#FF4D1A" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Icelandic highland twilight hero with live rig telemetry strip", src: "./images/vanguard_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Expedition Systems — vehicle fitment sidebar & field-rated spec tags", src: "./images/vanguard_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "APEX-4 Carbon Hardshell Rooftop Tent — 360° tabs & 2×2 spec matrix", src: "./images/vanguard_product.jpg" }
+        ]
+      },
+      {
+        id: "terra",
+        num: "03",
+        category: "architectural",
+        name: "Terra Forma",
+        tagline: "Desert Modernism & Architectural Solar RV Living",
+        inspiration: "Lightship RV × Pebble Flow × Rimowa × Palm Springs Modernism",
+        customer: "EV/solar RV pioneers, modern glampers, industrial-design collectors",
+        mood: "Sun-drenched, sculptural, optimistic architectural minimalism",
+        typography: "Wide sculptural neo-grotesque display with crisp pill controls & Swiss grid",
+        uxHighlights: [
+          "Frosted-glass solar range & off-grid autonomy telemetry bar on hero",
+          "Segmented 'Shop by Terrain' switcher (All Terrains, Desert, Coast, Alpine)",
+          "Modular span-width pills (8 / 10 / 12 FT) and RV-track bracket selector"
+        ],
+        palette: [
+          { name: "Travertine Sand", hex: "#F2EDE4" },
+          { name: "Desert Terracotta", hex: "#C85A32" },
+          { name: "Mojave Sage", hex: "#5D6E5D" },
+          { name: "Desert Charcoal", hex: "#1A1917" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Joshua Tree electric solar trailer hero & frosted telemetry pill", src: "./images/terra_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Outdoor Living & Solar — terrain toggle & sculptural sunlit product cards", src: "./images/terra_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "Helio 400W Solar Awning — span width selector & dusk LED detail gallery", src: "./images/terra_product.jpg" }
+        ]
+      },
+      {
+        id: "nordkapp",
+        num: "04",
+        category: "coastal",
+        name: "Nordkapp Marine",
+        tagline: "Scandinavian Fjord Craft & Land-Yacht Expedition",
+        inspiration: "Bowlus Land Yacht × Hilleberg × Norrøna × Snøhetta",
+        customer: "Coastal explorers, luxury land-yacht travelers, northern expeditionists",
+        mood: "Crisp glacial clarity, yacht-grade marine timber & steel",
+        typography: "Clean Nordic neo-grotesque accented with maritime latitude/longitude coordinates",
+        uxHighlights: [
+          "Nautical storm-rating filter chips (IPX8 Waterproof, Gale-Rated, Marine Steel)",
+          "Glacial ice mist canvas framing white studio tiles and maritime brass accents",
+          "Polar-tested 3-box spec footer (130 km/h Wind, 5,000 mm Waterproof, 3.2 kg)"
+        ],
+        palette: [
+          { name: "Glacial Mist", hex: "#F1F5F8" },
+          { name: "Fjord Navy", hex: "#0F2233" },
+          { name: "Maritime Brass", hex: "#C7933B" },
+          { name: "Nordic Slate", hex: "#5C7488" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Norwegian fjord dawn land-yacht hero with 68°N coordinates", src: "./images/nordkapp_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Fjord & Coastal Gear — marine durability filters & yacht-grade grid", src: "./images/nordkapp_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "Skagerrak 4-Season Fjord Dome — interior fjord view & polar spec matrix", src: "./images/nordkapp_product.jpg" }
+        ]
+      },
+      {
+        id: "redwood",
+        num: "05",
+        category: "heritage",
+        name: "Redwood & Iron",
+        tagline: "Americana Overland Heritage & Custom Coachbuilding",
+        inspiration: "Filson × Huckberry × Yeti × Outside Van Pacific Northwest",
+        customer: "Custom Sprinter van buyers, heritage gear collectors, national-park travelers",
+        mood: "Warm, rugged, deeply tactile American wilderness craft",
+        typography: "Bold Pacific Northwest heritage slab-serif paired with warm humanist sans",
+        uxHighlights: [
+          "Dual storefront blending custom Sprinter commissions with lifetime camp provisions",
+          "Origin & vehicle-compatibility filter bar ('Origin: USA', 'Van Compatible')",
+          "Seattle provenance badging & waxed-canvas raindrop test photography"
+        ],
+        palette: [
+          { name: "Yosemite Green", hex: "#162A22" },
+          { name: "Aged Parchment", hex: "#F4EFE4" },
+          { name: "Canyon Rust", hex: "#B54825" },
+          { name: "Burnished Brass", hex: "#C29B59" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Matte forest-green custom Sprinter 4×4 in giant redwoods with cedar cabin", src: "./images/redwood_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Provisions & Camp Craft — heritage waxed canvas, cast iron & wool grid", src: "./images/redwood_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "Cascade Waxed Overland Pack — in-van editorial shot & provenance specs", src: "./images/redwood_product.jpg" }
+        ]
+      },
+      {
+        id: "aurora",
+        num: "06",
+        category: "architectural",
+        name: "Aurora Lab",
+        tagline: "Biophilic Ultralight Futurism & Air Architecture",
+        inspiration: "Heimplanet × Polestar × Klättermusen × Material Science Labs",
+        customer: "Ultralight minimalists, design-tech adopters, electric teardrop pod owners",
+        mood: "Weightless, avant-garde, laboratory-clean alpine minimalism",
+        typography: "Ultra-clean neo-Swiss geometric sans with luminous lichen-lime surgical dots",
+        uxHighlights: [
+          "Weight-class segmented toggle (< 1 KG, 1–3 KG, Pods) & 'Sort: Lightest First'",
+          "Translucent Dyneema, inflatable air-beams, and teardrop pod imagery on titanium mist",
+          "Modular kit bundle upsell ('Shelter Only' vs. '+ Mini Air Pump & Footprint')"
+        ],
+        palette: [
+          { name: "Titanium Mist", hex: "#F7F8F6" },
+          { name: "Obsidian Moss", hex: "#141915" },
+          { name: "Lichen Lime", hex: "#C5E84D" },
+          { name: "Mineral Gray", hex: "#EAEDE8" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Dolomites sunrise pneumatic dome & electric teardrop pod hero", src: "./images/aurora_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Ultralight & Air Architecture — weight-class toggle & futuristic grid", src: "./images/aurora_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "CAVE-X Inflatable Geodesic Tent — air valve macro & skylight view", src: "./images/aurora_product.jpg" }
+        ]
+      },
+      {
+        id: "alpenhaus",
+        num: "07",
+        category: "coastal",
+        name: "Alpenhaus",
+        tagline: "Swiss Alpine Chalet Luxury & Winter Expedition",
+        inspiration: "Moncler Grenoble × Peter Zumthor (Therme Vals) × Winter Expedition RVs",
+        customer: "Ski-touring overlanders, winter expeditionists, Swiss alpine design lovers",
+        mood: "Crisp Valser quartzite stone, warm brushed larch, snowfield clarity",
+        typography: "Sharp Swiss neo-grotesque with crimson altitude & sub-zero precision accents",
+        uxHighlights: [
+          "Elevation filter pills (All Elevations, 3,000m+, Glacier, Basecamp) on quartzite stone",
+          "Sub-zero thermal rating sorting & insulated Arctic liner package toggle on PDP",
+          "Heated larch-clad 4×4 camper imagery paired with warm snow-shelter interiors"
+        ],
+        palette: [
+          { name: "Quartzite Stone", hex: "#ECECE9" },
+          { name: "Alpine Slate", hex: "#23272A" },
+          { name: "Swiss Crimson", hex: "#C8232C" },
+          { name: "Warm Larch", hex: "#B88B5A" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Snow-covered Swiss pass with heated white-and-larch 4×4 expedition camper", src: "./images/alpenhaus_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Alpine Winter Systems — elevation pills & -30°C thermal-rated studio grid", src: "./images/alpenhaus_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "Vals-8000 Alpine Bivouac Tent — snowfield pitch & Arctic liner selector", src: "./images/alpenhaus_product.jpg" }
+        ]
+      },
+      {
+        id: "savannah",
+        num: "08",
+        category: "heritage",
+        name: "Savannah & Brass",
+        tagline: "East African Safari Overland & Canvas Pavilions",
+        inspiration: "Singita Safari Camps × Defender 110 Expedition × Classic Campaign Craft",
+        customer: "Grand-touring overlanders, bespoke Defender/Land Cruiser collectors, luxury glampers",
+        mood: "Sun-warmed acacia sand, oiled mahogany, antique cast brass",
+        typography: "Classic high-contrast heritage serif with spaced brass expedition eyebrows",
+        uxHighlights: [
+          "Bespoke vehicle-fit filtering for Defender and Land Cruiser tailgate systems",
+          "Interior layout configurator ('Camp Espresso & Bar' vs. 'Full Culinary Drawer')",
+          "Rich golden-hour storytelling paired with heirloom brass clasp macro details"
+        ],
+        palette: [
+          { name: "Acacia Sand", hex: "#EFE8D8" },
+          { name: "Mahogany Espresso", hex: "#2A1E17" },
+          { name: "Antique Brass", hex: "#B98B42" },
+          { name: "Safari Olive", hex: "#4A5338" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Acacia sunset Defender 110 & grand canvas safari pavilion hero", src: "./images/savannah_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Safari & Overland Pavilions — mahogany trunks, teak chairs & brass lamps", src: "./images/savannah_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "Serengeti Campaign Bar Trunk — tailgate deployment & glassware drawer", src: "./images/savannah_product.jpg" }
+        ]
+      },
+      {
+        id: "pacifica",
+        num: "09",
+        category: "coastal",
+        name: "Pacifica Drift",
+        tagline: "California Surf-Overland & Big Sur Salt-Air Living",
+        inspiration: "Outerknown × Post Ranch Inn Big Sur × Rivian California Dune",
+        customer: "Coastal van-lifers, surf overlanders, West Coast weekend road-trippers",
+        mood: "Sun-bleached, breezy, warm salt-air coastal optimism",
+        typography: "Relaxed coastal serif-sans display paired with sunny coral pill controls",
+        uxHighlights: [
+          "Salt-proof & van-roof quick filter pills tailored to ocean-cliff camping",
+          "Post-surf solar shower system with pressure & gallon capacity toggles",
+          "Warm golden-hour Big Sur photography balanced by crisp sea-salt white space"
+        ],
+        palette: [
+          { name: "Sea Salt", hex: "#F7F5F0" },
+          { name: "Pacific Indigo", hex: "#183B56" },
+          { name: "Sunset Coral", hex: "#E06D49" },
+          { name: "Driftwood Sand", hex: "#D8CEBE" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Big Sur cliffside surf camper van overlooking Pacific waves", src: "./images/pacifica_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Coastal Camp & Surf Overland — solar shower, woven teak & hibachi grid", src: "./images/pacifica_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "Big Sur Solar Roof Shower — brass nozzle mist & analog temp gauge", src: "./images/pacifica_product.jpg" }
+        ]
+      },
+      {
+        id: "monolith",
+        num: "10",
+        category: "architectural",
+        name: "Monolith Atelier",
+        tagline: "Brutalist Monochrome Gallery & Sculptural Trailers",
+        inspiration: "Vitra × Aesop × Rick Owens × Matte-Black Architectural Trailers",
+        customer: "Architects, industrial-design collectors, ultra-minimalist travelers",
+        mood: "Stark museum gallery monochrome, concrete pedestals, numbered editions",
+        typography: "Monumental stark grotesque uppercase with archival monospace indexing",
+        uxHighlights: [
+          "Museum-pedestal product photography presenting camp gear as numbered edition art",
+          "Radical monochrome restraint with 1px black structural rules and zero clutter",
+          "Archival 'OBJ-07' taxonomy and 'Acquire Object' luxury gallery conversion language"
+        ],
+        palette: [
+          { name: "Gallery White", hex: "#FAFAFA" },
+          { name: "Monolith Black", hex: "#0B0B0B" },
+          { name: "Raw Concrete", hex: "#D6D6D4" },
+          { name: "Graphite", hex: "#525252" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Bonneville salt-flat matte-black architectural trailer & stark typography", src: "./images/monolith_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Archive 01 — monochrome objects presented on raw concrete plinths", src: "./images/monolith_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "OBJECT 07 Folded Camp Table — numbered edition & 18mm flat-pack detail", src: "./images/monolith_product.jpg" }
+        ]
+      },
+      {
+        id: "verdant",
+        num: "11",
+        category: "coastal",
+        name: "Verdant Canopy",
+        tagline: "Botanical Rainforest Glamping & Regenerative Craft",
+        inspiration: "Habitas Eco-Lodges × Patagonia × Curved-Cedar Eco Trailers",
+        customer: "Eco-conscious luxury travelers, rainforest glampers, sustainable gear buyers",
+        mood: "Lush emerald serenity, unbleached hemp, zero-impact biophilic craft",
+        typography: "Graceful botanical serif headings paired with soft organic pill tags",
+        uxHighlights: [
+          "Sustainability-first filtering ('Hemp & Cork', 'Bamboo', 'Plastic-Free') & bio-based count",
+          "Impact metrics integrated into the PDP ('Zero Ground Impact', '3 Trees Planted')",
+          "Suspended tree-canopy tent photography paired with natural-dye swatches"
+        ],
+        palette: [
+          { name: "Unbleached Hemp", hex: "#F3EFE6" },
+          { name: "Botanical Emerald", hex: "#1B3B2B" },
+          { name: "Moss Leaf", hex: "#5B7A4A" },
+          { name: "Raw Clay", hex: "#C4714A" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Misty rainforest clearing with curved cedar trailer & woven hammock", src: "./images/verdant_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Regenerative Shelter & Craft — hemp, bamboo, cork & stoneware objects", src: "./images/verdant_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "Canopy-3 Suspended Tree Tent — canopy skylight & zero-impact icons", src: "./images/verdant_product.jpg" }
+        ]
+      },
+      {
+        id: "canyon",
+        num: "12",
+        category: "heritage",
+        name: "Canyon Chronicle",
+        tagline: "Red-Rock Editorial Magazine & Analog Overland Shop",
+        inspiration: "National Geographic Archive × Sidetracked Magazine × Moab Overland",
+        customer: "Overland storytellers, analog photographers, Southwest desert travelers",
+        mood: "Kodachrome print-magazine editorial warmth on newsprint ivory",
+        typography: "Bold condensed newspaper masthead serif paired with double-ruled dividers",
+        uxHighlights: [
+          "Issue-driven print masthead ('Issue No. 14 — Southwest') fusing journalism with commerce",
+          "Split magazine-cover hero pairing editorial cover copy with Land Cruiser photography",
+          "Mounting-side selector ('Driver Side' / 'Passenger Side') & field-report ratings on PDP"
+        ],
+        palette: [
+          { name: "Newsprint Ivory", hex: "#F7F3EA" },
+          { name: "Canyon Ochre", hex: "#A84323" },
+          { name: "Midnight Ink", hex: "#19191B" },
+          { name: "Sagebrush", hex: "#7A8472" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Magazine masthead & Moab sandstone Land Cruiser 70-series cover hero", src: "./images/canyon_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Southwest Field Provisions — double-ruled editorial filter bar & desert gear", src: "./images/canyon_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "Moab 270° Batwing Shade Canopy — forged hinge macro & side fitment", src: "./images/canyon_product.jpg" }
+        ]
+      },
+      {
+        id: "starlight",
+        num: "13",
+        category: "technical",
+        name: "Starlight Nomad",
+        tagline: "Dark-Sky Astrotourism & Nocturnal Observatory RVs",
+        inspiration: "Under Canvas Dark-Sky × Leica Noctilux × Atacama Luxury",
+        customer: "Astrotourists, dark-sky desert campers, stargazing RV & optics enthusiasts",
+        mood: "Atmospheric midnight indigo illuminated by warm champagne lantern gold",
+        typography: "Ethereal celestial serif in starlight silver paired with Bortle-scale tags",
+        uxHighlights: [
+          "Dedicated nocturnal dark-mode palette engineered to echo dark-sky camps",
+          "Specialized 'Sky Domes / Optics / Red-Light' category pills preserving night vision",
+          "180° sky-view optical TPU skylight & warm red-light dimmer switch details on PDP"
+        ],
+        palette: [
+          { name: "Midnight Indigo", hex: "#0C111E" },
+          { name: "Celestial Slate", hex: "#151D30" },
+          { name: "Lantern Gold", hex: "#E2B86B" },
+          { name: "Starlight Silver", hex: "#E9EEF7" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Milky Way desert night with glass-roof trailer & brass refractor telescope", src: "./images/starlight_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Nocturnal & Observatory Gear — sky domes, optics & 2200K amber lanterns", src: "./images/starlight_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "Zenith-2 Stargazing Sky Dome — star canopy & red-light dimmer detail", src: "./images/starlight_product.jpg" }
+        ]
+      },
+      {
+        id: "velo",
+        num: "14",
+        category: "technical",
+        name: "Alpine Velo",
+        tagline: "Dolomites Grand-Touring Vans & Bikepacking Luxury",
+        inspiration: "Pas Normal Studios × Rapha × Pininfarina × Italian Alpine Touring",
+        customer: "Gravel cyclists, alpine endurance athletes, sport-touring Sprinter van owners",
+        mood: "Tailored European sport-luxury with Dolomite vermilion energy",
+        typography: "Dynamic italic-accented grotesque headings on crisp Dolomite chalk",
+        uxHighlights: [
+          "High-conversion sport-luxury layout blending mobile van bike garages & ultralight bivy gear",
+          "Lightweight-sorted collection grid with CNC alloy & welded waterproof pack imagery",
+          "Annotated engineering thumbnails (thru-axle lock, ball-bearing slide, foam tool drawer)"
+        ],
+        palette: [
+          { name: "Dolomite Chalk", hex: "#F5F4F0" },
+          { name: "Carbon Ink", hex: "#1B1C1E" },
+          { name: "Racing Olive", hex: "#3F4E3C" },
+          { name: "Dolomite Vermilion", hex: "#E03C28" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Dolomites pass racing-olive Sprinter with rear bike garage & espresso bar", src: "./images/velo_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Grand Tour & Bikepacking — CNC bike tray, Dyneema bivy & Moka-Ti press", src: "./images/velo_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "Passo Slide-Out Bike Garage — 250 kg slide specs & anodized fork locks", src: "./images/velo_product.jpg" }
+        ]
+      },
+      {
+        id: "timber",
+        num: "15",
+        category: "architectural",
+        name: "Kinetic Timber",
+        tagline: "Cabin-on-Wheels, Japanese Joinery & Sculptural Glamping",
+        inspiration: "Kengo Kuma Timber Architecture × Muji Hut × Living Vehicle",
+        customer: "Architectural craft lovers, slow-living glampers, boutique trailer owners",
+        mood: "Tranquil stone plaster, aromatic hinoki cedar, charred shou-sugi-ban",
+        typography: "Calm architectural sans-serif with warm plaster spacing & celadon touches",
+        uxHighlights: [
+          "Timber finish swatches (Natural Hinoki, Shou-Sugi-Ban Char, Smoked Cedar)",
+          "Height configurator ('Low Tea — 38 CM' vs. 'Dining — 65 CM') for trailer decks",
+          "Tactile woodworking close-ups showcasing 20-second zero-screw kigumi joinery"
+        ],
+        palette: [
+          { name: "Stone Plaster", hex: "#F2EFE9" },
+          { name: "Shou-Sugi-Ban", hex: "#24211E" },
+          { name: "Hinoki Cedar", hex: "#C9A472" },
+          { name: "Ceramic Celadon", hex: "#8FA397" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Slatted hinoki timber cabin trailer with fold-down deck in cedar mist", src: "./images/timber_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Joinery & Architectural Camp — kigumi tables, celadon tea & mini stove", src: "./images/timber_collection.jpg" },
+          { key: "product", label: "Product Detail", caption: "Kigumi Hinoki Joinery Table — mortise-and-tenon joint & flat-pack roll", src: "./images/timber_product.jpg" }
+        ]
+      }
+    ];
+
+    let state = {
+      view: "explorer", // explorer | deck | compare
+      mood: "all",
+      activeConceptId: "solstice",
+      activePageMode: "home", // home | collection | product | trio
+      comparePageKey: "home",
+      favorites: new Set(),
+      lightboxList: [],
+      lightboxIdx: -1
+    };
+
+    // Support URL hash sharing e.g. #concept=starlight&page=product&view=explorer
+    function loadFromHash() {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (!hash) return;
+      const params = new URLSearchParams(hash);
+      const v = params.get("view");
+      const c = params.get("concept");
+      const p = params.get("page");
+      if (v && ["explorer", "deck", "compare"].includes(v)) state.view = v;
+      if (c && CONCEPTS.some((x) => x.id === c)) state.activeConceptId = c;
+      if (p && ["home", "collection", "product", "trio"].includes(p)) state.activePageMode = p;
+    }
+
+    function syncHash() {
+      const params = new URLSearchParams();
+      params.set("view", state.view);
+      params.set("concept", state.activeConceptId);
+      if (state.view === "explorer") params.set("page", state.activePageMode);
+      history.replaceState(null, "", `#${params.toString()}`);
+    }
+
+    function getFilteredConcepts() {
+      if (state.mood === "all") return CONCEPTS;
+      return CONCEPTS.filter((c) => c.category === state.mood);
+    }
+
+    const root = document.getElementById("app-root");
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label || `Copied ${text}`));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(label || `Copied ${text}`);
+      }
+    }
+
+    function toggleFav(conceptId) {
+      if (state.favorites.has(conceptId)) state.favorites.delete(conceptId);
+      else state.favorites.add(conceptId);
+      document.getElementById("fav-count").textContent = state.favorites.size;
+      render();
+    }
+
+    function openLightbox(conceptId, pageKey) {
+      const list = [];
+      getFilteredConcepts().forEach((c) => {
+        c.pages.forEach((p) => {
+          list.push({
+            conceptId: c.id,
+            pageKey: p.key,
+            conceptName: `${c.num} ${c.name}`,
+            pageLabel: p.label,
+            src: p.src
+          });
+        });
+      });
+      state.lightboxList = list;
+      const idx = list.findIndex((s) => s.conceptId === conceptId && s.pageKey === pageKey);
+      state.lightboxIdx = idx >= 0 ? idx : 0;
+      renderLightbox();
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function stepLightbox(delta) {
+      if (!state.lightboxList.length) return;
+      state.lightboxIdx = (state.lightboxIdx + delta + state.lightboxList.length) % state.lightboxList.length;
+      renderLightbox();
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+      state.lightboxIdx = -1;
+    }
+
+    function renderLightbox() {
+      if (state.lightboxIdx < 0 || !state.lightboxList.length) return;
+      const slide = state.lightboxList[state.lightboxIdx];
+      document.getElementById("lb-img").src = slide.src;
+      document.getElementById("lb-title").textContent =
+        `${slide.conceptName} — ${slide.pageLabel}  (${state.lightboxIdx + 1}/${state.lightboxList.length})`;
+    }
+
+    function renderExplorer(list) {
+      let idx = list.findIndex((x) => x.id === state.activeConceptId);
+      if (idx < 0) {
+        idx = 0;
+        state.activeConceptId = list[0].id;
+      }
+      const c = list[idx];
+      const isFav = state.favorites.has(c.id);
+      const activePage = c.pages.find((p) => p.key === state.activePageMode) || c.pages[0];
+
+      const pillsHtml = list.map((item) => `
+        <button class="concept-pill ${item.id === c.id ? "active" : ""}" data-concept-id="${item.id}">
+          <div class="pill-swatches">
+            ${item.palette.slice(0, 3).map((sw) => `<span class="pill-dot" style="background:${sw.hex}"></span>`).join("")}
+          </div>
+          <div>
+            <div class="pill-num">${item.num}${state.favorites.has(item.id) ? '<span class="star-badge">★</span>' : ''}</div>
+            <div class="pill-name">${item.name}</div>
+          </div>
+        </button>
+      `).join("");
+
+      let stageContent = "";
+      if (state.activePageMode === "trio") {
+        stageContent = `
+          <div class="trio-grid">
+            ${c.pages.map((p, pIdx) => `
+              <div>
+                <div class="trio-item-label">0${pIdx + 1} · ${p.label} — ${p.caption}</div>
+                <div class="mockup-frame" data-lb-concept="${c.id}" data-lb-page="${p.key}">
+                  <img src="${p.src}" alt="${c.name} ${p.label}" loading="lazy" />
+                  <span class="zoom-hint">Click to inspect full size</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        stageContent = `
+          <div class="mockup-frame" data-lb-concept="${c.id}" data-lb-page="${activePage.key}">
+            <img src="${activePage.src}" alt="${c.name} ${activePage.label}" />
+            <span class="zoom-hint">Click to zoom · ${activePage.label}</span>
+          </div>
+          <div class="thumb-row">
+            ${c.pages.map((p) => `
+              <button class="thumb-btn ${p.key === activePage.key ? "active" : ""}" data-page-mode="${p.key}">
+                <img src="${p.src}" alt="${p.label}" />
+                <span class="thumb-label">${p.label}</span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      root.innerHTML = `
+        <div class="concept-strip">${pillsHtml}</div>
+        <div class="explorer-grid">
+          <section class="card">
+            <div class="stage-header">
+              <div class="page-tabs">
+                <button class="page-tab ${state.activePageMode === "home" ? "active" : ""}" data-page-mode="home">1. Home Page</button>
+                <button class="page-tab ${state.activePageMode === "collection" ? "active" : ""}" data-page-mode="collection">2. Collection Page</button>
+                <button class="page-tab ${state.activePageMode === "product" ? "active" : ""}" data-page-mode="product">3. Product Detail</button>
+                <button class="page-tab ${state.activePageMode === "trio" ? "active" : ""}" data-page-mode="trio">All 3 Stacked</button>
+              </div>
+              <div style="font-size:12px;color:var(--muted-foreground,#61676f);font-weight:600;">
+                ${state.activePageMode === "trio" ? "3-Page System" : activePage.caption}
+              </div>
+            </div>
+            <div class="stage-body">${stageContent}</div>
+          </section>
+
+          <aside class="card info-panel">
+            <div class="info-header">
+              <div>
+                <div class="pill-num">CONCEPT ${c.num} OF ${String(CONCEPTS.length).padStart(2, "0")}</div>
+                <h2 class="concept-title">${c.name}</h2>
+                <p class="concept-sub">${c.tagline}</p>
+              </div>
+              <button class="fav-btn ${isFav ? "active" : ""}" data-fav="${c.id}">
+                ${isFav ? "★ Saved" : "☆ Save"}
+              </button>
+            </div>
+
+            <div class="nav-pair">
+              <button class="nav-step-btn" data-step-concept="-1">← Prev Concept</button>
+              <button class="nav-step-btn" data-step-concept="1">Next Concept →</button>
+            </div>
+
+            <div class="meta-block">
+              <div class="section-label">Brand Inspiration</div>
+              <p class="meta-text">${c.inspiration}</p>
+            </div>
+
+            <div class="meta-block">
+              <div class="section-label">Color Palette (click to copy)</div>
+              <div class="palette-grid">
+                ${c.palette.map((sw) => `
+                  <button class="swatch-chip" data-copy-hex="${sw.hex}">
+                    <span class="swatch-box" style="background:${sw.hex}"></span>
+                    <span class="swatch-meta">
+                      <div class="swatch-name">${sw.name}</div>
+                      <div class="swatch-hex">${sw.hex}</div>
+                    </span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="meta-block">
+              <div class="section-label">Typography &amp; Mood</div>
+              <p class="meta-text"><strong>${c.mood}.</strong> ${c.typography}.</p>
+            </div>
+
+            <div class="meta-block">
+              <div class="section-label">Target Customer</div>
+              <p class="meta-text">${c.customer}</p>
+            </div>
+
+            <div class="meta-block">
+              <div class="section-label">Signature UX Highlights</div>
+              <ul class="detail-list">
+                ${c.uxHighlights.map((item) => `<li>${item}</li>`).join("")}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function renderDeck(list) {
+      root.innerHTML = `
+        <div class="deck-stack">
+          ${list.map((c) => {
+            const isFav = state.favorites.has(c.id);
+            return `
+              <section class="card deck-card">
+                <div class="deck-head">
+                  <div>
+                    <div class="pill-num">CONCEPT ${c.num} · ${c.inspiration}</div>
+                    <h2 class="concept-title" style="margin-top:2px;">${c.name} — <span style="font-weight:500;color:var(--muted-foreground,#61676f);font-size:15px;">${c.tagline}</span></h2>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <div class="pill-swatches">
+                      ${c.palette.map((sw) => `<span class="pill-dot" style="width:16px;height:16px;background:${sw.hex}" title="${sw.name} ${sw.hex}"></span>`).join("")}
+                    </div>
+                    <button class="fav-btn ${isFav ? "active" : ""}" data-fav="${c.id}">
+                      ${isFav ? "★ Shortlisted" : "☆ Shortlist"}
+                    </button>
+                  </div>
+                </div>
+                <div class="deck-trio">
+                  ${c.pages.map((p, idx) => `
+                    <div class="deck-shot" data-lb-concept="${c.id}" data-lb-page="${p.key}">
+                      <img src="${p.src}" alt="${c.name} ${p.label}" loading="lazy" />
+                      <div class="deck-shot-cap">0${idx + 1} · ${p.label}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              </section>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderCompare(list) {
+      const pageKey = state.comparePageKey;
+      root.innerHTML = `
+        <div class="compare-controls">
+          <div>
+            <div class="section-label" style="margin-bottom:2px;">Compare Concepts By Page Type</div>
+            <div style="font-size:13px;color:var(--muted-foreground,#61676f);">Click any tile to inspect full resolution</div>
+          </div>
+          <div class="page-tabs">
+            <button class="page-tab ${pageKey === "home" ? "active" : ""}" data-compare-key="home">Home Pages</button>
+            <button class="page-tab ${pageKey === "collection" ? "active" : ""}" data-compare-key="collection">Collection Pages</button>
+            <button class="page-tab ${pageKey === "product" ? "active" : ""}" data-compare-key="product">Product Detail Pages</button>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          ${list.map((c) => {
+            const p = c.pages.find((x) => x.key === pageKey) || c.pages[0];
+            const isFav = state.favorites.has(c.id);
+            return `
+              <div class="card compare-tile" data-lb-concept="${c.id}" data-lb-page="${p.key}">
+                <img src="${p.src}" alt="${c.name} ${p.label}" loading="lazy" />
+                <div class="compare-tile-foot">
+                  <div>
+                    <div class="pill-name">${c.num} · ${c.name}</div>
+                    <div class="pill-tag">${c.tagline}</div>
+                  </div>
+                  <button class="fav-btn ${isFav ? "active" : ""}" data-fav="${c.id}" onclick="event.stopPropagation()">
+                    ${isFav ? "★" : "☆"}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="card matrix-wrap">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>Concept</th>
+                <th>Palette</th>
+                <th>Inspiration</th>
+                <th>Core Customer</th>
+                <th>Mood &amp; Aesthetic</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map((c) => `
+                <tr>
+                  <td><strong>${c.num} ${c.name}</strong><div style="font-size:12px;color:var(--muted-foreground,#61676f);">${c.tagline}</div></td>
+                  <td>
+                    <div style="display:flex;gap:4px;">
+                      ${c.palette.map((sw) => `<span title="${sw.name} (${sw.hex})" style="display:inline-block;width:18px;height:18px;border-radius:4px;background:${sw.hex};border:1px solid rgba(128,128,128,0.3);"></span>`).join("")}
+                    </div>
+                  </td>
+                  <td>${c.inspiration}</td>
+                  <td>${c.customer}</td>
+                  <td>${c.mood}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function render() {
+      const list = getFilteredConcepts();
+      document.getElementById("count-note").textContent =
+        `Showing ${list.length} concept${list.length === 1 ? "" : "s"} · ${list.length * 3} mockups`;
+
+      document.querySelectorAll(".seg-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === state.view);
+      });
+      document.querySelectorAll(".mood-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mood === state.mood);
+      });
+
+      if (state.view === "explorer") renderExplorer(list);
+      else if (state.view === "deck") renderDeck(list);
+      else renderCompare(list);
+
+      syncHash();
+    }
+
+    document.addEventListener("click", (e) => {
+      const seg = e.target.closest(".seg-btn");
+      if (seg) {
+        state.view = seg.dataset.view;
+        render();
+        return;
+      }
+
+      const moodBtn = e.target.closest(".mood-pill");
+      if (moodBtn) {
+        state.mood = moodBtn.dataset.mood;
+        render();
+        return;
+      }
+
+      const conceptPill = e.target.closest("[data-concept-id]");
+      if (conceptPill) {
+        state.activeConceptId = conceptPill.dataset.conceptId;
+        render();
+        return;
+      }
+
+      const stepBtn = e.target.closest("[data-step-concept]");
+      if (stepBtn) {
+        const list = getFilteredConcepts();
+        const cur = list.findIndex((x) => x.id === state.activeConceptId);
+        const next = (cur + Number(stepBtn.dataset.stepConcept) + list.length) % list.length;
+        state.activeConceptId = list[next].id;
+        render();
+        return;
+      }
+
+      const pageTab = e.target.closest("[data-page-mode]");
+      if (pageTab) {
+        state.activePageMode = pageTab.dataset.pageMode;
+        render();
+        return;
+      }
+
+      const cmpTab = e.target.closest("[data-compare-key]");
+      if (cmpTab) {
+        state.comparePageKey = cmpTab.dataset.compareKey;
+        render();
+        return;
+      }
+
+      const favBtn = e.target.closest("[data-fav]");
+      if (favBtn) {
+        e.stopPropagation();
+        toggleFav(favBtn.dataset.fav);
+        return;
+      }
+
+      const hexBtn = e.target.closest("[data-copy-hex]");
+      if (hexBtn) {
+        copyText(hexBtn.dataset.copyHex, `Copied ${hexBtn.dataset.copyHex}`);
+        return;
+      }
+
+      const lbTrigger = e.target.closest("[data-lb-concept]");
+      if (lbTrigger) {
+        openLightbox(lbTrigger.dataset.lbConcept, lbTrigger.dataset.lbPage);
+        return;
+      }
+    });
+
+    document.getElementById("lb-close").addEventListener("click", closeLightbox);
+    document.getElementById("lb-prev").addEventListener("click", () => stepLightbox(-1));
+    document.getElementById("lb-next").addEventListener("click", () => stepLightbox(1));
+    document.getElementById("lightbox").addEventListener("click", (e) => {
+      if (e.target.id === "lightbox") closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (state.lightboxIdx >= 0) {
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft") stepLightbox(-1);
+        else if (e.key === "ArrowRight") stepLightbox(1);
+      }
+    });
+
+    document.getElementById("btn-print").addEventListener("click", () => {
+      state.view = "deck";
+      render();
+      setTimeout(() => window.print(), 140);
+    });
+
+    document.getElementById("btn-export-favs").addEventListener("click", () => {
+      if (state.favorites.size === 0) {
+        showToast("Star 1 or more concepts first to copy your shortlist");
+        return;
+      }
+      const picked = CONCEPTS.filter((c) => state.favorites.has(c.id))
+        .map((c) => `- ${c.num} ${c.name} (${c.tagline})`)
+        .join("\n");
+      copyText(`Shortlisted Outdoor/RV Website Concepts:\n${picked}`, "Shortlist copied to clipboard!");
+    });
+
+    loadFromHash();
+    render();
+  </script>
+</body>
+</html>
