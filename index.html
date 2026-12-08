@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luxury Outdoor Gear, Camping &amp; RV — 25 Website Design Concepts</title>
+  <title>Luxury Outdoor Gear, Camping &amp; RV — 28 Website Design Concepts</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
@@ -262,13 +262,12 @@
       border: 1px solid var(--border, #e2e4e0);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
       cursor: zoom-in;
-      background: #111;
+      background: var(--card, #ffffff);
     }
     .mockup-frame img {
       width: 100%;
       height: auto;
-      aspect-ratio: 3 / 2;
-      object-fit: cover;
+      object-fit: contain;
       transition: transform 0.25s ease;
     }
     .mockup-frame:hover img { transform: scale(1.01); }
@@ -688,13 +687,13 @@
     <header class="topbar">
       <div>
         <div class="eyebrow">Creative Direction Deck · Team Review Portal</div>
-        <h1>Luxury Outdoor Gear, Camping &amp; RV — 25 Website Concepts</h1>
-        <p class="subtitle">25 distinct brand directions · 75 cohesive desktop UI mockups (Home, Product Collection &amp; Product Detail)</p>
+        <h1>Luxury Outdoor Gear, Camping &amp; RV — 28 Website Concepts</h1>
+        <p class="subtitle">28 brand directions & refined options · 84 desktop UI mockups (Home, Product Collection &amp; Product Detail)</p>
       </div>
       <div class="top-actions">
         <div class="segmented" role="tablist" aria-label="View mode">
           <button class="seg-btn active" data-view="explorer">Concept Explorer</button>
-          <button class="seg-btn" data-view="deck">All 25 Deck</button>
+          <button class="seg-btn" data-view="deck">All 28 Deck</button>
           <button class="seg-btn" data-view="compare">Side-by-Side</button>
         </div>
         <button class="icon-btn" id="btn-export-favs" title="Copy shortlisted concepts to clipboard">
@@ -708,7 +707,8 @@
 
     <div class="filter-row">
       <div class="mood-pills" id="mood-pills">
-        <button class="mood-pill active" data-mood="all">All 25 Concepts</button>
+        <button class="mood-pill active" data-mood="all">All 28 Concepts</button>
+        <button class="mood-pill" data-mood="refined_tf">Refined Terra Forma A+ (26–28)</button>
         <button class="mood-pill" data-mood="kanu_balanced">Kanu Goods Balanced (21–25)</button>
         <button class="mood-pill" data-mood="light_sans">Bright Sans-Serif (16–20)</button>
         <button class="mood-pill" data-mood="heritage">Heritage &amp; Editorial</button>
@@ -716,7 +716,7 @@
         <button class="mood-pill" data-mood="architectural">Modern &amp; Architectural</button>
         <button class="mood-pill" data-mood="coastal">Coastal, Alpine &amp; Botanical</button>
       </div>
-      <div class="count-note" id="count-note">Showing 25 concepts · 75 mockups</div>
+      <div class="count-note" id="count-note">Showing 28 concepts · 84 mockups</div>
     </div>
 
     <main id="app-root"></main>
@@ -1414,6 +1414,87 @@
           { key: "home", label: "Home Page", caption: "Pine timberline campground trailer hero with 3-step TrailScrubber", src: "./images/kanu_timberline_home.jpg" },
           { key: "collection", label: "Collection Page", caption: "Trail & Entry Essentials — 3-Pack Mats, TowPilot Pro & Patio Mat", src: "./images/kanu_timberline_collection.jpg" },
           { key: "product", label: "Product Detail", caption: "TrailScrubber 3-Pack System — multi-step install & reflective safety strip", src: "./images/kanu_timberline_product.jpg" }
+        ]
+      }
+      ,{
+        id: "refined-opt-a",
+        num: "26",
+        category: "refined_tf",
+        name: "Refined Option A — Swiss Editorial",
+        tagline: "Bleed-Through Header, Full A+ PDP Anatomy & Monumental Footer",
+        inspiration: "Rimowa × Vitra × Aesop × Luxury Amazon A+ Storytelling",
+        customer: "Design-led RV & outdoor buyers expecting architectural precision",
+        mood: "Airy light-weight Swiss neo-grotesque on sunlit travertine with espresso footer",
+        typography: "Light/Regular Neue Haas Grotesk display with hairline rules & tabular specs",
+        uxHighlights: [
+          "Homepage desert-sky photography bleeds seamlessly all the way up behind a transparent header",
+          "Full-page A+ Content PDP: 'Stop Mud at the Door' hero banner, alternating macro/dusk modules & 4-layer exploded anatomy diagram",
+          "Monumental espresso-charcoal architectural footer with underline Field Dispatch & subtle wide TERRA FORMA watermark"
+        ],
+        palette: [
+          { name: "Travertine", hex: "#F3EEE6" },
+          { name: "Espresso Ink", hex: "#171614" },
+          { name: "Burnt Terracotta", hex: "#B85430" },
+          { name: "Mojave Sage", hex: "#5D6E5D" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Full-bleed transparent-header desert hero + Swiss architectural footer", src: "./images/opt_a_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Hairline filter tabs, minimal status dots (no neon badges) & dark footer", src: "./images/opt_a_collection.jpg" },
+          { key: "product", label: "A+ Product Detail", caption: "3-panel full A+ PDP: buy hero, mud/dusk modules, exploded anatomy & footer", src: "./images/opt_a_product.jpg" }
+        ]
+      },
+      {
+        id: "refined-opt-b",
+        num: "27",
+        category: "refined_tf",
+        name: "Refined Option B — Warm Gallery",
+        tagline: "Sentence-Case Humanist Sans, Rich A+ Story & Tonal Stone Footer",
+        inspiration: "Kinfolk × Cereal × Polestar Warm Minimalism × Yeti A+ Content",
+        customer: "Quiet-luxury outdoor & Airstream travelers who love warm tonal restraint",
+        mood: "Serene warm alabaster & tonal desert-limestone with a light tonal stone footer",
+        typography: "Refined sentence-case humanist sans-serif (Söhne / Inter Display) with generous breathing room",
+        uxHighlights: [
+          "Transparent top nav floating cleanly over luminous desert sky with sentence-case display type",
+          "Rich A+ PDP storytelling: golden-hour trailer banner, muddy-boot & 10-second hose-rinse splits, 3-step fitment strip & sage comparison chart",
+          "Warm tonal desert-stone footer (#E2D9C9) with inset newsletter card—zero harsh heavy black bar"
+        ],
+        palette: [
+          { name: "Warm Alabaster", hex: "#F5F1E9" },
+          { name: "Desert Stone", hex: "#E2D9C9" },
+          { name: "Muted Terracotta", hex: "#B5522F" },
+          { name: "Warm Charcoal", hex: "#1F1D1A" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Full-bleed transparent-header hero + warm tonal desert-stone footer", src: "./images/opt_b_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Calm sentence-case catalog with tonal filters & stone footer", src: "./images/opt_b_collection.jpg" },
+          { key: "product", label: "A+ Product Detail", caption: "3-panel full A+ PDP: trailer banner, boot/hose modules, owner gallery & tonal footer", src: "./images/opt_b_product.jpg" }
+        ]
+      },
+      {
+        id: "refined-opt-c",
+        num: "28",
+        category: "refined_tf",
+        name: "Refined Option C — Sculptural Contrast",
+        tagline: "Wide Grotesque, Dark A+ Engineering Band & Two-Tier Sage Footer",
+        inspiration: "Leica × Bang & Olufsen × Lightship RV × Apple Product Pages",
+        customer: "Tech-forward luxury RV owners drawn to high-contrast industrial craft",
+        mood: "Crisp sand travertine punctuated by dark-charcoal engineering bands & Mojave sage",
+        typography: "Sculptural wide modern grotesque with razor-thin 1px borders & sharp rectangular controls",
+        uxHighlights: [
+          "Edge-to-edge bleed-through desert sky header paired with sharp dark-charcoal primary CTAs",
+          "Full-bleed dark-charcoal mid-page A+ engineering showcase featuring a 3D exploded anatomy callout & 30-second install film",
+          "Two-tier architectural footer: calm Mojave-sage Field Dispatches band above a deep charcoal showroom directory"
+        ],
+        palette: [
+          { name: "Sand Travertine", hex: "#EFEAE0" },
+          { name: "Desert Charcoal", hex: "#151514" },
+          { name: "Mojave Sage", hex: "#5A6C5B" },
+          { name: "Muted Sienna", hex: "#A94A2A" }
+        ],
+        pages: [
+          { key: "home", label: "Home Page", caption: "Bleed-through sky header, dark mid-page autonomy band & two-tier footer", src: "./images/opt_c_home.jpg" },
+          { key: "collection", label: "Collection Page", caption: "Sharp 1px grid tabs, indexed architectural cards & two-tier sage footer", src: "./images/opt_c_collection.jpg" },
+          { key: "product", label: "A+ Product Detail", caption: "3-panel full A+ PDP: dark 3D exploded band, boot/hose splits & two-tier footer", src: "./images/opt_c_product.jpg" }
         ]
       }
     ];

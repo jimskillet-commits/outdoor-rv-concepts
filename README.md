@@ -1,6 +1,6 @@
-# Luxury Outdoor Gear, Camping & RV — 25 Website Design Concepts
+# Luxury Outdoor Gear, Camping & RV — 28 Website Design Concepts
 
-Interactive team review portal organizing **25 distinct creative directions** (**75 cohesive desktop UI mockups** — Home Page, Product Collection Page, and Product Detail Page for every concept).
+Interactive team review portal organizing **28 creative directions & refined options** (**84 desktop UI mockups** — Home Page, Product Collection Page, and Product Detail Page for every concept).
 
 - **Live Showcase (GitHub Pages):** https://jimskillet-commits.github.io/outdoor-rv-concepts/
 - **Deploy to Vercel:** Click Import on this repository in Vercel (`vercel.json` is preconfigured).
@@ -31,3 +31,6 @@ Interactive team review portal organizing **25 distinct creative directions** (*
 23. **Kanu Goods — Canyon Slate** — Desert Slate Header, Sandstone Taupe & Sunset Orange *(Kanu Goods Logo · Balanced)*
 24. **Kanu Goods — Alpine Harbor** — Nautical Steel Blue, Misty Harbor Gray & Sun Amber *(Kanu Goods Logo · Balanced)*
 25. **Kanu Goods — Timberline Olive** — Earthy Olive Charcoal, Field Stone & Terracotta Amber *(Kanu Goods Logo · Balanced)*
+26. **Refined Option A — Swiss Editorial** — Bleed-Through Header, Full A+ PDP Anatomy & Monumental Espresso Footer
+27. **Refined Option B — Warm Gallery** — Bleed-Through Header, Sentence-Case Sans, Rich A+ PDP & Tonal Desert-Stone Footer
+28. **Refined Option C — Sculptural Contrast** — Bleed-Through Header, Dark A+ Engineering Band & Two-Tier Mojave-Sage Footer
